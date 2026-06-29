@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Letter Creator</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.container{
+width:400px;
+background:#ffffff15;
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#00c6ff;
+border:none;
+border-radius:8px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+color:white;
+transition:.3s;
+}
+
+button:hover{
+background:#0072ff;
+}
+
+.preview{
+margin-top:20px;
+height:220px;
+display:flex;
+justify-content:center;
+align-items:center;
+border:2px dashed white;
+border-radius:10px;
+background:#fff;
+overflow:hidden;
+}
+
+#output{
+font-weight:bold;
+text-shadow:2px 2px 5px rgba(0,0,0,.3);
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Auto Letter Creator</h2>
+
+<input type="text" id="text" placeholder="Enter Text">
+
+<label>Text Color</label>
+<input type="color" id="color" value="#ff0000">
+
+<label>Background Color</label>
+<input type="color" id="bg" value="#ffffff">
+
+<label>Font Size</label>
+<input type="range" id="size" min="30" max="150" value="80">
+
+<select id="font">
+<option>Arial</option>
+<option>Georgia</option>
+<option>Verdana</option>
+<option>Courier New</option>
+<option>Times New Roman</option>
+<option>Impact</option>
+</select>
+
+<button onclick="generate()">Generate</button>
+
+<div class="preview" id="preview">
+<div id="output">A</div>
+</div>
+
+</div>
+
+<script>
+
+function generate(){
+
+let text=document.getElementById("text").value;
+
+if(text==""){
+text="A";
+}
+
+let color=document.getElementById("color").value;
+let bg=document.getElementById("bg").value;
+let size=document.getElementById("size").value;
+let font=document.getElementById("font").value;
+
+let output=document.getElementById("output");
+let preview=document.getElementById("preview");
+
+output.innerHTML=text;
+output.style.color=color;
+output.style.fontSize=size+"px";
+output.style.fontFamily=font;
+
+preview.style.background=bg;
+
+}
+
+generate();
+
+</script>
+
+</body>
+</html>
